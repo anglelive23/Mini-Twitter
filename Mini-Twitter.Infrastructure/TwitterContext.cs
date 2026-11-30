@@ -65,6 +65,12 @@
                         j.HasKey(uf => new { uf.FollowerId, uf.FolloweeId });
                     }
                 );
+
+            modelBuilder.Entity<Retweet>()
+                .HasOne(r => r.User)
+                .WithMany(u => u.Retweets)
+                .HasForeignKey(r => r.UserId)
+                .OnDelete(DeleteBehavior.NoAction);
         }
 
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)

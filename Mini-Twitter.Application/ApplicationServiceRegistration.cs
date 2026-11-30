@@ -13,7 +13,7 @@ namespace Mini_Twitter.Application
             #endregion
 
             #region AutoMapper
-            services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
+            services.AddAutoMapper(cfg => { }, AppDomain.CurrentDomain.GetAssemblies());
             #endregion
 
             #region HttpContextAccessor

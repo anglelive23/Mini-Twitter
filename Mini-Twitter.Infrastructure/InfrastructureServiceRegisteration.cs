@@ -11,7 +11,7 @@ namespace Mini_Twitter.Infrastructure
             #region DbContext
             services.AddIdentityCore<ApplicationUser>().AddRoles<IdentityRole>().AddEntityFrameworkStores<TwitterContext>();
             services.AddDbContext<TwitterContext>(options =>
-                options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
+                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
             #endregion
 
             #region JWT
