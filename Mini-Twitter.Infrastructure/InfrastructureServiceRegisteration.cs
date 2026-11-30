@@ -53,7 +53,7 @@ namespace Mini_Twitter.Infrastructure
 
             #region Authoriztion Handler
             services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
-            services.AddScoped<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
+            services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
             #endregion
 
             return services;
