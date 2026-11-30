@@ -1,4 +1,5 @@
 using HealthChecks.UI.Client;
+using Microsoft.OpenApi;
 using Mini_Twitter.API;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,20 +26,15 @@ builder.Services.AddSwaggerGen(options =>
         BearerFormat = "JWT",
         Scheme = "Bearer"
     });
-    options.AddSecurityRequirement(new OpenApiSecurityRequirement
-    {
+
+    options.AddSecurityRequirement(document =>
+        new OpenApiSecurityRequirement
         {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            new string[] { }
+            [
+                new OpenApiSecuritySchemeReference("Bearer", document)
+            ] = Array.Empty<string>().ToList()
         }
-    });
+    );
 });
 
 builder.Services

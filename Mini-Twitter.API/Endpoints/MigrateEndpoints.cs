@@ -1,12 +1,14 @@
 ﻿namespace Mini_Twitter.API.Endpoints
 {
-    public class MigrateEndpoints : CarterModule
+    public class MigrateEndpoints : ICarterModule
     {
-        public MigrateEndpoints() : base("/api/migrate") { }
+        public MigrateEndpoints() { }
 
-        public override void AddRoutes(IEndpointRouteBuilder app)
+        public void AddRoutes(IEndpointRouteBuilder app)
         {
-            app.MapPost("/", async (TwitterContext context) =>
+            var group = app.MapGroup("/api/products");
+
+            group.MapPost("/", async (TwitterContext context) =>
             {
                 // database not exist
                 if (!await context.Database.CanConnectAsync())
