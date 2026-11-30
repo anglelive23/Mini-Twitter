@@ -56,6 +56,12 @@ namespace Mini_Twitter.Infrastructure
             services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
             #endregion
 
+            #region Health Checks
+            services.AddHealthChecks()
+                .AddNpgSql(configuration.GetConnectionString("DefaultConnection")!, name: "PostgreSQL")
+                .AddRedis(configuration.GetConnectionString("Redis")!, name: "Redis");
+            #endregion
+
             return services;
         }
     }
